@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_x_X.c                                        :+:      :+:    :+:   */
+/*   print_x.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:09:51 by tecker            #+#    #+#             */
-/*   Updated: 2024/11/20 01:00:21 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 13:05:36 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,18 +27,18 @@ int	ab(unsigned int n, char c)
 	}
 	len += ab(n / 16, c);
 	if (c >= 'A' && c <= 'Z')
-		len += ft_putchar(digits_up[n % 16]);
+		len += print_char(digits_up[n % 16]);
 	else
-		len += ft_putchar(digits_low[n % 16]);
+		len += print_char(digits_low[n % 16]);
 	return (len);
 }
 
-int	ft_puthex(int n, char c)
+int	print_hex(int n, char c)
 {
 	unsigned int	m;
 
 	if (n == 0)
-		return (ft_putchar('0'));
+		return (print_char('0'));
 	if (n < 0)
 	{
 		m = (unsigned int)n;

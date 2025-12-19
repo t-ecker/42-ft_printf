@@ -6,19 +6,19 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:07:05 by tecker            #+#    #+#             */
-/*   Updated: 2024/11/20 01:00:17 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 13:03:46 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-int	ft_putstr(char *c)
+int	print_str(char *c)
 {
 	int	i;
 
 	i = 0;
 	if (!c)
-		return (ft_putstr("(null)"));
+		return (print_str("(null)"));
 	while (c[i])
 		i++;
 	check(write(1, c, i), 0);

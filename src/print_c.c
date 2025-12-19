@@ -6,13 +6,13 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:06:50 by tecker            #+#    #+#             */
-/*   Updated: 2024/11/20 01:00:08 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 13:02:41 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-int	ft_putchar(char c)
+int	print_char(char c)
 {
 	if (check(1, 0) == 1)
 		check(write(1, &c, 1), 0);
