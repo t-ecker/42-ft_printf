@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 18:02:55 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 18:14:06 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,21 +41,18 @@ typedef struct s_printer
 	t_flags flags;
 } t_printer;
 
-typedef int (*t_function_ptr)(t_printer *ps);
+typedef int (*t_function_ptr)(t_printer *ps, char **prefix);
 
-char *prep_nbr(int n);
-char *prep_pointer(void *ptr);
-char *prep_nbr_unsigned(unsigned int n);
-char *prep_str(char *c);
-char *prep_hex(int n, char c);
-char *prep_hex_upper(int n, char c);
-char *prep_char(char c);
-char *prep_percent(char c);
+char *prep_nbr(t_printer *ps, char **prefix);
+char *prep_pointer(t_printer *ps, char **prefix);
+char *prep_nbr_unsigned(t_printer *ps, char **prefix);
+char *prep_str(t_printer *ps, char **prefix);
+char *prep_hex(t_printer *ps, char **prefix);
+char *prep_hex_upper(t_printer *ps, char **prefix);
+char *prep_char(t_printer *ps, char **prefix);
+char *prep_percent(t_printer *ps, char **prefix);
 int ft_printf(const char *a, ...);
 
 int process_var(t_printer *ps, const char *str);
-
-int	check(int i, int b);
-
 
 #endif

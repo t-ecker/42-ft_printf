@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 18:02:14 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 18:11:06 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,22 @@ int get_function_index(char specifier)
 	return (ptr_to_spec - SPECIFIERS);
 }
 
+void apply_layout(t_printer *ps, char *content, char *prefix)
+{
+	
+}
+
 void	process_specifier(t_printer *ps, char specifier)
 {
 	static t_function_ptr prep_func_array[9] = {prep_char, prep_str, prep_pointer, prep_nbr, prep_nbr, prep_nbr_unsigned, prep_hex, prep_hex_upper, prep_percent};
 	int index;
 	char *content;
+	char *prefix;
 	
+	prefix = "";
 	index = get_function_index(specifier);
-	content = prep_func_array[index](ps);
-	apply_layout(ps, content);
+	content = prep_func_array[index](ps, &prefix);
+	apply_layout(ps, content, prefix);
 	free(content);
 }	
 
