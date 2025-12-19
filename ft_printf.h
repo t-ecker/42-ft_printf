@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 19:55:47 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 21:07:58 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ typedef struct s_printer
 	t_flags flags;
 } t_printer;
 
-typedef int (*t_function_ptr)(t_printer *ps, char **prefix);
+typedef char *(*t_function_ptr)(t_printer *ps, char **prefix);
 
 char *prep_nbr(t_printer *ps, char **prefix);
 char *prep_pointer(t_printer *ps, char **prefix);
