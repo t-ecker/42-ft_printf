@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tecker <tecker@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2024/04/16 20:23:47 by tecker           ###   ########.fr       */
+/*   Updated: 2025/12/19 13:28:03 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,37 @@
 
 # include <stdarg.h>
 # include <unistd.h>
-// # include "libft/libft.h"
+# include <stdbool.h>
+# include "libft/libft.h"
 
-int	ft_putnbr(int n);
-int	ft_putpointer(void *ptr);
-int	ft_putnbr_unsigned(unsigned int n);
-int	ft_putstr(char *c);
-int	ft_puthex(int n, char c);
+typedef struct s_flags
+{
+	bool	hash;
+	bool	zero;
+	bool	minus;
+	bool	space;
+	bool	plus;
+	bool	dot;
+	int	precision;
+	int	width;
+} t_flags;
+
+typedef struct s_printer
+{
+	va_list args;
+	int len;
+	t_flags flags;
+} t_printer;
+
+int	print_nbr(int n);
+int	print_pointer(void *ptr);
+int	print_nbr_unsigned(unsigned int n);
+int	print_str(char *c);
+int	print_hex(int n, char c);
 int	ft_printf(const char *a, ...);
-int	ft_putchar(char c);
+int	print_char(char c);
+
 int	check(int i, int b);
+
 
 #endif
