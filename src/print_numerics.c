@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 20:45:32 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 20:48:39 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,4 +28,36 @@ char *prep_nbr(t_printer *ps, char **prefix)
 	else if (ps->flags.space)
 		*prefix = " ";
 	return(ft_itoa(num));
+}
+
+char *prep_nbr_unsigned(t_printer *ps, char **prefix)
+{
+	unsigned int	num;
+
+	num = va_arg(ps->args, unsigned int);
+	ps->flags.is_numeric = true;
+
+	return(ft_utoa(num));
+}
+
+char *prep_hex(t_printer *ps, char **prefix)
+{
+	unsigned int	num;
+
+	num = va_arg(ps->args, unsigned int);
+	ps->flags.is_numeric = true;
+	if (ps->flags.hash && num != 0)
+		*prefix = "0x";
+	return(ft_itoa_base(num, HEX_LOWER));
+}
+
+char *prep_hex_upper(t_printer *ps, char **prefix)
+{
+	unsigned int	num;
+
+	num = va_arg(ps->args, unsigned int);
+	ps->flags.is_numeric = true;
+	if (ps->flags.hash && num != 0)
+		*prefix = "0X";
+	return(ft_itoa_base(num, HEX_UPPER));
 }
