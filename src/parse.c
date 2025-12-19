@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 21:05:58 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 22:25:32 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,13 @@ int get_function_index(char specifier)
 	return (ptr_to_spec - SPECIFIERS);
 }
 
-void	print_padding(t_printer *ps, int total_len, char fill)
+void	print_padding(t_printer *ps, int content_size, char fill)
 {
-	while(total_len < ps->flags.width)
-	{
+	int padding_needed;
+	
+	padding_needed = ps->flags.width - content_size;
+	while(padding_needed-- > 0)
 		ps->len += write(1, &fill, 1);
-		++total_len;
-	}
 }
 
 void print_layout(t_printer *ps, char *content, char *prefix)
@@ -82,7 +82,7 @@ int process_var(t_printer *ps, const char *str)
 	{
 		if (str[i] == '-')
 			ps->flags.minus = true;
-		else if (str[i] == '0')
+		else if (str[i] == '0' && ps->flags.width == 0 && !ps->flags.dot)
 			ps->flags.zero = true;
 		else if (str[i] == '.')
 		{
