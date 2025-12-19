@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/18 12:11:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 21:07:12 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 21:57:32 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ int	ft_printf(const char *a, ...)
 		return (-1);
 	while (a[++i])
 	{
-		if (a[i] == '%' && !a[i + 1])
-			i = process_var(&ps, a + i);
+		if (a[i] == '%' && a[i + 1])
+			i += process_var(&ps, a + i + 1) + 1;
 		else
 			ps.len += write(1, &a[i], 1);
 	}
