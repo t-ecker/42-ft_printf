@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 18:11:06 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 20:17:25 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,38 @@ int get_function_index(char specifier)
 	return (ptr_to_spec - SPECIFIERS);
 }
 
-void apply_layout(t_printer *ps, char *content, char *prefix)
+void	print_padding(t_printer *ps, int total_len, char fill)
 {
-	
+	while(total_len < ps->flags.width)
+	{
+		ps->len += write(1, &fill, 1);
+		++total_len;
+	}
+}
+
+void print_layout(t_printer *ps, char *content, char *prefix)
+{
+	int content_len;
+	int prefix_len;
+	int zeros;
+	int tmp_zeros;
+
+	content_len = ft_strlen(content);
+	prefix_len = ft_strlen(prefix);
+	zeros = 0;
+	if (ps->flags.is_numeric && ps->flags.dot && ps->flags.precision > content_len)
+		zeros = ps->flags.precision - content_len;
+	tmp_zeros = zeros;
+	if (!ps->flags.minus && (!ps->flags.zero || (ps->flags.is_numeric && ps->flags.dot)))
+		print_padding(ps, content_len + prefix_len + zeros, ' ');
+	ps->len += write(1, prefix, prefix_len);
+	if (!ps->flags.minus && ps->flags.zero && (!ps->flags.is_numeric || !ps->flags.dot))
+		print_padding(ps, content_len + prefix_len, '0');
+	while(tmp_zeros-- > 0)
+		ps->len += write(1, "0", 1);
+	ps->len += write(1, content, content_len);
+	if (ps->flags.minus)
+		print_padding(ps, content_len + prefix_len + zeros, ' ');
 }
 
 void	process_specifier(t_printer *ps, char specifier)
@@ -35,7 +64,7 @@ void	process_specifier(t_printer *ps, char specifier)
 	prefix = "";
 	index = get_function_index(specifier);
 	content = prep_func_array[index](ps, &prefix);
-	apply_layout(ps, content, prefix);
+	print_layout(ps, content, prefix);
 	free(content);
 }	
 
