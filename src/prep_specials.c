@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 21:04:13 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 21:09:43 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ char *prep_pointer(t_printer *ps, char **prefix)
 {
 	unsigned long ptr;
 
-	ptr = va_arg(ps->args, void *);
+	ptr = (unsigned long)va_arg(ps->args, void *);
 	ps->flags.is_numeric = true;
 	*prefix = "0x";
 	return (ft_itoa_base(ptr, HEX_LOWER));
@@ -24,5 +24,7 @@ char *prep_pointer(t_printer *ps, char **prefix)
 
 char *prep_percent(t_printer *ps, char **prefix)
 {
+	(void)prefix;
+	(void)ps;
 	return (ft_strdup("%"));
 }

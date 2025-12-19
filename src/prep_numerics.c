@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_numerics.c                                   :+:      :+:    :+:   */
+/*   prep_numerics.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 20:48:39 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 21:08:34 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ char *prep_nbr_unsigned(t_printer *ps, char **prefix)
 {
 	unsigned int	num;
 
+	(void)prefix;
 	num = va_arg(ps->args, unsigned int);
 	ps->flags.is_numeric = true;
 
