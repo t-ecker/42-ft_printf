@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 21:09:06 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 23:32:57 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ char *prep_char(t_printer *ps, char **prefix)
 
 	(void)prefix;
 	c = va_arg(ps->args, int);
-	res = malloc(2);
+	ps->flags.is_char = true;
+	res = malloc(sizeof(char) * 2);
 	if (!res)
 		return (NULL);
 	res[0] = c;

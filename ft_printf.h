@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 21:07:58 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 23:29:11 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ typedef struct s_flags
 	int	precision;
 	int	width;
 	bool is_numeric;
+	bool is_char;
 } t_flags;
 
 typedef struct s_printer

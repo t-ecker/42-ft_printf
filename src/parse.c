@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 22:41:27 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 23:50:33 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void print_layout(t_printer *ps, char *content, char *prefix)
 	int zeros;
 	int tmp_zeros;
 
-	if (!ps->flags.is_numeric && content[0] == '\0')
+	if (ps->flags.is_char && content[0] == '\0')
 		content_len = 1;
 	else
 		content_len = ft_strlen(content);
