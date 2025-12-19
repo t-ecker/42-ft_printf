@@ -38,7 +38,9 @@ SRC = \
 	./src/mandetory/ft_strtrim.c \
 	./src/mandetory/ft_substr.c \
 	./src/mandetory/ft_tolower.c \
-	./src/mandetory/ft_toupper.c
+	./src/mandetory/ft_toupper.c \
+	./src/mandetory/ft_utoa.c \
+	./src/mandetory/ft_itoa_base.c
 
 SRC_BONUS = \
 	./src/bonus/ft_lstnew_bonus.c \

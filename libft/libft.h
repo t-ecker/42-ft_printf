@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/09 19:30:07 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 13:20:21 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 20:41:05 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ char		*ft_strtrim(char const *s1, char const *set);
 char		*ft_substr(char const *s, unsigned int start, size_t len);
 int			ft_tolower(int c);
 int			ft_toupper(int c);
+char		*ft_utoa(unsigned int n);
+char		*ft_itoa_base(unsigned long n, char *base);
 
 //bonus
 void		ft_lstiter(t_list *lst, void (*f)(void *));
