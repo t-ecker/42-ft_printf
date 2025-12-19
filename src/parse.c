@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 14:09:08 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 17:34:14 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,9 @@ int process_var(t_printer *ps, const char *str)
 {
 	int i;
 
-	i = 0;
+	i = -1;
 	ft_memset(&ps->flags, 0, sizeof(t_flags));
-	while (str[i] && !ft_strchr(SPECIFIERS, str[i]))
+	while (str[++i] && !ft_strchr(SPECIFIERS, str[i]))
 	{
 		if (str[i] == '-')
 			ps->flags.minus = true;
@@ -49,7 +49,13 @@ int process_var(t_printer *ps, const char *str)
 			ps->flags.space = true;
 		else if (str[i] == '+')
 			ps->flags.plus = true;
-		++i;
+		else if (ft_isdigit(str[i]))
+		{
+			if (ps->flags.dot)
+				ps->flags.precision = ps->flags.precision * 10 + (str[i] - '0');
+			else
+				ps->flags.width = ps->flags.width * 10 + (str[i] - '0');
+		}
 	}
 	if (ft_strchr(SPECIFIERS, str[i]))
 		process_specifier(ps, str[i]);
