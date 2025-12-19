@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 14:06:22 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 18:02:55 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,15 +43,15 @@ typedef struct s_printer
 
 typedef int (*t_function_ptr)(t_printer *ps);
 
-int	print_nbr(int n);
-int	print_pointer(void *ptr);
-int	print_nbr_unsigned(unsigned int n);
-int	print_str(char *c);
-int	print_hex(int n, char c);
-int	print_hex_upper(int n, char c);
-int	ft_printf(const char *a, ...);
-int	print_char(char c);
-int	print_percent(char c);
+char *prep_nbr(int n);
+char *prep_pointer(void *ptr);
+char *prep_nbr_unsigned(unsigned int n);
+char *prep_str(char *c);
+char *prep_hex(int n, char c);
+char *prep_hex_upper(int n, char c);
+char *prep_char(char c);
+char *prep_percent(char c);
+int ft_printf(const char *a, ...);
 
 int process_var(t_printer *ps, const char *str);
 

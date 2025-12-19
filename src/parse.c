@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 17:34:14 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 18:02:14 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,15 @@ int get_function_index(char specifier)
 
 void	process_specifier(t_printer *ps, char specifier)
 {
-	static t_function_ptr print_func_array[9] = {print_char, print_str, print_pointer, print_nbr, print_nbr, print_nbr_unsigned, print_hex, print_hex_upper, print_percent};
+	static t_function_ptr prep_func_array[9] = {prep_char, prep_str, prep_pointer, prep_nbr, prep_nbr, prep_nbr_unsigned, prep_hex, prep_hex_upper, prep_percent};
 	int index;
+	char *content;
 	
 	index = get_function_index(specifier);
-	print_func_array[index](ps);
-}
+	content = prep_func_array[index](ps);
+	apply_layout(ps, content);
+	free(content);
+}	
 
 int process_var(t_printer *ps, const char *str)
 {
@@ -35,6 +38,7 @@ int process_var(t_printer *ps, const char *str)
 
 	i = -1;
 	ft_memset(&ps->flags, 0, sizeof(t_flags));
+	ps->flags.precision = -1;
 	while (str[++i] && !ft_strchr(SPECIFIERS, str[i]))
 	{
 		if (str[i] == '-')
@@ -42,7 +46,10 @@ int process_var(t_printer *ps, const char *str)
 		else if (str[i] == '0')
 			ps->flags.zero = true;
 		else if (str[i] == '.')
+		{
 			ps->flags.dot = true;
+			ps->flags.precision = 0;
+		}
 		else if (str[i] == '#')
 			ps->flags.hash = true;
 		else if (str[i] == ' ')
