@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 21:08:34 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 21:51:54 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,11 @@ char *prep_nbr(t_printer *ps, char **prefix)
 
 	num = va_arg(ps->args, int);
 	ps->flags.is_numeric = true;
+	if (num == -2147483648)
+	{
+		*prefix = "-";
+		return (ft_strdup("2147483648"));
+	}
 	if (num < 0)
 	{
 		*prefix = "-";
