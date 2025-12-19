@@ -1,32 +1,30 @@
-NAME = libftprintf.a
+NAME 		= 	ibftprintf.a
 
-CC = cc
-CFLAGS = -Wall -Werror -Wextra
+CC 			= 	cc
+CFLAGS 		=	 -Wall -Werror -Wextra
 
-LIBFT_DIR = ./libft
-LIBFT = $(LIBFT_DIR)/libft.a
+LIBFT_DIR 	= 	./libft
+LIBFT 		= 	$(LIBFT_DIR)/libft.a
 
-SRC = 	./src/ft_printf.c \
-		./src/parse.c \
-		./src/print_c.c \
-		./src/print_d.c \
-		./src/print_p.c \
-		./src/print_s.c \
-		./src/print_u.c \
-		./src/print_x.c
+SRC 		= 	./src/ft_printf.c \
+				./src/parse.c \
+				./src/prep_alphabetics.c \
+				./src/prep_numerics.c \
+				./src/prep_specials.c \
 
+OBJ_DIR		= 	./obj
+OBJ_FILES	=	$(patsubst ./src/%.c, $(OBJ_DIR)/%.o, $(SRC))
 
-OBJ_DIR = ./obj
-OBJ_FILES		=	$(patsubst ./src/%.c, $(OBJ_DIR)/%.o, $(SRC))
 
 
 all: $(NAME)
 
 $(NAME): $(LIBFT) $(OBJ_FILES)
-	@ar rcs $(NAME) $(OBJ_FILES) $(LIBFT)
+	cp $(LIBFT) $(NAME)
+	ar rcs $(NAME) $(OBJ_FILES)
 
 $(LIBFT):
-	@$(MAKE) extra -C $(LIBFT_DIR)
+	@$(MAKE) -C $(LIBFT_DIR)
 
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
