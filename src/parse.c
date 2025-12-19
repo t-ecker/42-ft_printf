@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 20:17:25 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 21:05:58 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,8 +64,11 @@ void	process_specifier(t_printer *ps, char specifier)
 	prefix = "";
 	index = get_function_index(specifier);
 	content = prep_func_array[index](ps, &prefix);
-	print_layout(ps, content, prefix);
-	free(content);
+	if (content)
+	{
+		print_layout(ps, content, prefix);
+		free(content);
+	}
 }	
 
 int process_var(t_printer *ps, const char *str)
