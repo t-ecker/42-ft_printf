@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:09:51 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 13:05:36 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/19 13:50:12 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,20 @@ int	ab(unsigned int n, char c)
 }
 
 int	print_hex(int n, char c)
+{
+	unsigned int	m;
+
+	if (n == 0)
+		return (print_char('0'));
+	if (n < 0)
+	{
+		m = (unsigned int)n;
+		return (ab(m, c));
+	}
+	return (ab(n, c));
+}
+
+int	print_hex_upper(int n, char c)
 {
 	unsigned int	m;
 
