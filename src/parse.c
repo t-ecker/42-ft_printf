@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 23:50:33 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 13:58:34 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int process_var(t_printer *ps, const char *str)
 	{
 		if (str[i] == '-')
 			ps->flags.minus = true;
-		else if (str[i] == '0' && ps->flags.width == 0 && !ps->flags.dot)
+		else if (str[i] == '0' && !ps->flags.width && !ps->flags.dot)
 			ps->flags.zero = true;
 		else if (str[i] == '.')
 		{
@@ -105,8 +105,18 @@ int process_var(t_printer *ps, const char *str)
 			else
 				ps->flags.width = ps->flags.width * 10 + (str[i] - '0');
 		}
+		else
+		{
+			# if defined(__linux__)
+			ps->len += write(1, "%", 1);
+			# endif
+			ps->len += write(1, str, i + 1);
+			return (i);
+		}
 	}
-	if (ft_strchr(SPECIFIERS, str[i]))
+	if (str[i] && ft_strchr(SPECIFIERS, str[i]))
 		process_specifier(ps, str[i]);
+	else
+        i--;
 	return (i);
 }
