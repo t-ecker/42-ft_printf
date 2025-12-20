@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tecker <tecker@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 16:35:10 by tecker           ###   ########.fr       */
+/*   Updated: 2025/12/20 16:49:57 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,27 @@ int get_function_index(char specifier)
 	return (ptr_to_spec - SPECIFIERS);
 }
 
+void print_repeated_char(t_printer *ps, char c, int count)
+{
+	char buffer[64];
+	
+	if (count <= 0)
+		return ;
+	ft_memset(buffer, c, 64);
+	while (count > 64)
+	{
+		safe_write(buffer, 64, ps);
+		count -= 64;
+	}
+	safe_write(buffer, count, ps);
+}
+
 void	print_padding(t_printer *ps, int content_size, char fill)
 {
-	int padding_needed;
+	int padding_count;
 	
-	padding_needed = ps->flags.width - content_size;
-	while(padding_needed-- > 0)
-		safe_write(&fill, 1, ps);
+	padding_count = ps->flags.width - content_size;
+	print_repeated_char(ps, fill, padding_count);
 }
 
 void print_layout(t_printer *ps, char *content, char *prefix)
@@ -34,7 +48,6 @@ void print_layout(t_printer *ps, char *content, char *prefix)
 	int content_len;
 	int prefix_len;
 	int zeros;
-	int tmp_zeros;
 
 	if (ps->flags.is_char && content[0] == '\0')
 		content_len = 1;
@@ -44,14 +57,12 @@ void print_layout(t_printer *ps, char *content, char *prefix)
 	zeros = 0;
 	if (ps->flags.is_numeric && ps->flags.dot && ps->flags.precision > content_len)
 		zeros = ps->flags.precision - content_len;
-	tmp_zeros = zeros;
 	if (!ps->flags.minus && (!ps->flags.zero || (ps->flags.is_numeric && ps->flags.dot)))
 		print_padding(ps, content_len + prefix_len + zeros, ' ');
 	safe_write(prefix, prefix_len, ps);
 	if (!ps->flags.minus && ps->flags.zero && (!ps->flags.is_numeric || !ps->flags.dot))
 		print_padding(ps, content_len + prefix_len, '0');
-	while(tmp_zeros-- > 0)
-		safe_write("0", 1, ps);
+	print_repeated_char(ps, '0', zeros);
 	safe_write(content, content_len, ps);
 	if (ps->flags.minus)
 		print_padding(ps, content_len + prefix_len + zeros, ' ');
