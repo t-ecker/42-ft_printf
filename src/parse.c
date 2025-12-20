@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 16:49:57 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 17:04:09 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,7 @@ int process_var(t_printer *ps, const char *str)
 		else
 		{
 			# if defined(__linux__)
-			safe_write("%", 1, &ps);
+			safe_write("%", 1, ps);
 			# endif
 			safe_write(str, i + 1, ps);
 			return (i);

@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/18 12:11:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 16:21:15 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 17:11:03 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,8 @@ int	ft_printf(const char *a, ...)
 		return (-1);
 	while (a[i])
 	{
+		if (ps.error)
+			return (-1);
 		if (a[i] == '%' && a[i + 1])
 		{
 			i++;
@@ -58,20 +60,3 @@ int	ft_printf(const char *a, ...)
 	va_end(ps.args);
 	return (ps.len);
 }
-
-// #include <stdio.h>
-// int main(void)
-// {
-// 	printf("\n	%i\n", ft_printf("%%c"));
-// 	printf("\n	%i\n", printf("%%c"));
-// 	return (0);
-// }
-
-
-
-// 	printf("sdf%y\n");
-// linux: sdf%y
-// mac sdfy
-
-// 	printf("asd%");
-// %gets skipped
