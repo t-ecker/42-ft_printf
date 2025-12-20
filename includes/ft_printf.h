@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tecker <tecker@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 19:23:36 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 19:33:14 by tecker           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ char	*prep_char(t_printer *ps, char **prefix);
 char	*prep_percent(t_printer *ps, char **prefix);
 int		ft_printf(const char *a, ...);
 
-int	process_var(t_printer *ps, const char c);
+int		process_var(t_printer *ps, const char c);
 void	safe_write(const char *str, int len, t_printer *ps);
 void	print_layout(t_printer *ps, char *content, char *prefix);
 
