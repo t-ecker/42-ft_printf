@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 13:58:34 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 16:20:38 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	print_padding(t_printer *ps, int content_size, char fill)
 	
 	padding_needed = ps->flags.width - content_size;
 	while(padding_needed-- > 0)
-		ps->len += write(1, &fill, 1);
+		safe_write(&fill, 1, ps);
 }
 
 void print_layout(t_printer *ps, char *content, char *prefix)
@@ -47,12 +47,12 @@ void print_layout(t_printer *ps, char *content, char *prefix)
 	tmp_zeros = zeros;
 	if (!ps->flags.minus && (!ps->flags.zero || (ps->flags.is_numeric && ps->flags.dot)))
 		print_padding(ps, content_len + prefix_len + zeros, ' ');
-	ps->len += write(1, prefix, prefix_len);
+	safe_write(prefix, prefix_len, ps);
 	if (!ps->flags.minus && ps->flags.zero && (!ps->flags.is_numeric || !ps->flags.dot))
 		print_padding(ps, content_len + prefix_len, '0');
 	while(tmp_zeros-- > 0)
-		ps->len += write(1, "0", 1);
-	ps->len += write(1, content, content_len);
+		safe_write("0", 1, ps);
+	safe_write(content, content_len, ps);
 	if (ps->flags.minus)
 		print_padding(ps, content_len + prefix_len + zeros, ' ');
 }
@@ -108,9 +108,9 @@ int process_var(t_printer *ps, const char *str)
 		else
 		{
 			# if defined(__linux__)
-			ps->len += write(1, "%", 1);
+			safe_write("%", 1, &ps);
 			# endif
-			ps->len += write(1, str, i + 1);
+			safe_write(str, i + 1, ps);
 			return (i);
 		}
 	}

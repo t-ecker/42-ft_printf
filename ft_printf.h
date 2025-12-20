@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 23:29:11 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 16:21:20 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ typedef struct s_printer
 	va_list args;
 	int len;
 	t_flags flags;
+	bool error;
 } t_printer;
 
 typedef char *(*t_function_ptr)(t_printer *ps, char **prefix);
@@ -56,5 +57,6 @@ char *prep_percent(t_printer *ps, char **prefix);
 int ft_printf(const char *a, ...);
 
 int process_var(t_printer *ps, const char *str);
+void safe_write(const char *str, int len, t_printer *ps);
 
 #endif

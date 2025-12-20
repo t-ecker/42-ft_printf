@@ -6,11 +6,27 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/18 12:11:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 13:33:01 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 16:21:15 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
+
+void safe_write(const char *str, int len, t_printer *ps)
+{
+	int res;
+
+	if (ps->error)
+		return ; 
+	res = write(1, str, len);
+	if (res == -1)
+	{
+		ps->len = -1;
+		ps->error = true;
+		return ;
+	}
+	ps->len += res;
+}
 
 int	ft_printf(const char *a, ...)
 {
@@ -18,6 +34,7 @@ int	ft_printf(const char *a, ...)
 	int i;
 
 	i = 0;
+	ps.error = false;
 	va_start(ps.args, a);
 	ps.len = 0;
 	if (!a)
@@ -35,7 +52,7 @@ int	ft_printf(const char *a, ...)
 			continue;
 		}
 		else
-			ps.len += write(1, &a[i], 1);
+			safe_write(&a[i], 1, &ps);
 		++i;
 	}
 	va_end(ps.args);
