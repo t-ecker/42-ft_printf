@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tecker <tecker@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 16:20:38 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 16:27:10 by tecker           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,11 @@ void	process_specifier(t_printer *ps, char specifier)
 	{
 		print_layout(ps, content, prefix);
 		free(content);
+	}
+	else
+	{
+		ps->error = true;
+		ps->len = -1;
 	}
 }	
 
