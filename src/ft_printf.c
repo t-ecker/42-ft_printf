@@ -6,18 +6,18 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/18 12:11:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 17:11:03 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 18:10:13 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-void safe_write(const char *str, int len, t_printer *ps)
+void	safe_write(const char *str, int len, t_printer *ps)
 {
-	int res;
+	int	res;
 
 	if (ps->error)
-		return ; 
+		return ;
 	res = write(1, str, len);
 	if (res == -1)
 	{
@@ -28,21 +28,24 @@ void safe_write(const char *str, int len, t_printer *ps)
 	ps->len += res;
 }
 
+void	init_print_struct(t_printer	*ps)
+{
+	ps->error = false;
+	ps->len = 0;
+}
+
 int	ft_printf(const char *a, ...)
 {
-	t_printer ps;
-	int i;
+	t_printer	ps;
+	int			i;
 
 	i = 0;
-	ps.error = false;
+	init_print_struct(&ps);
 	va_start(ps.args, a);
-	ps.len = 0;
 	if (!a)
 		return (-1);
 	while (a[i])
 	{
-		if (ps.error)
-			return (-1);
 		if (a[i] == '%' && a[i + 1])
 		{
 			i++;
@@ -51,12 +54,11 @@ int	ft_printf(const char *a, ...)
 		else if (a[i] == '%')
 		{
 			i++;
-			continue;
+			continue ;
 		}
 		else
 			safe_write(&a[i], 1, &ps);
 		++i;
 	}
-	va_end(ps.args);
-	return (ps.len);
+	return (va_end(ps.args), ps.len);
 }

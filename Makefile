@@ -8,6 +8,7 @@ LIBFT 		= 	$(LIBFT_DIR)/libft.a
 
 SRC 		= 	./src/ft_printf.c \
 				./src/parse.c \
+				./src/print.c \
 				./src/prep_alphabetics.c \
 				./src/prep_numerics.c \
 				./src/prep_specials.c \
