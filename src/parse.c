@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 20:01:50 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 20:16:37 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ void	process_specifier(t_printer *ps, char specifier)
 
 int	process_var(t_printer *ps, const char c)
 {
+	ps->is_char = false;
 	if (c && ft_strchr(SPECIFIERS, c))
 	{
 		process_specifier(ps, c);
