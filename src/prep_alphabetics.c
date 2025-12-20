@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/19 23:32:57 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 12:36:42 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,13 @@ char *prep_str(t_printer *ps, char **prefix)
 	(void)prefix;
 	raw_str = va_arg(ps->args, char *);
 	if (!raw_str)
-		raw_str = "(null)"; //linux
+	{
+		raw_str = "(null)";
+		# ifdef __linux__
+		if (ps->flags.dot && ps->flags.precision < (int)ft_strlen(raw_str))
+			return (ft_strdup(""));
+		#endif
+	}
 	if (ps->flags.dot && ps->flags.precision < (int)ft_strlen(raw_str))
 		return (ft_substr(raw_str, 0, ps->flags.precision));
 	return (ft_strdup(raw_str));
