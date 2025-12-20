@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 16:21:20 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 18:11:00 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,33 +30,35 @@ typedef struct s_flags
 	bool	space;
 	bool	plus;
 	bool	dot;
-	int	precision;
-	int	width;
-	bool is_numeric;
-	bool is_char;
-} t_flags;
+	int		precision;
+	int		width;
+	bool	is_numeric;
+	bool	is_char;
+}	t_flags;
 
 typedef struct s_printer
 {
-	va_list args;
-	int len;
-	t_flags flags;
-	bool error;
-} t_printer;
+	va_list	args;
+	int		len;
+	t_flags	flags;
+	bool	error;
+}	t_printer;
 
-typedef char *(*t_function_ptr)(t_printer *ps, char **prefix);
+typedef char	*(*t_function_ptr)(t_printer *ps, char **prefix);
 
-char *prep_nbr(t_printer *ps, char **prefix);
-char *prep_pointer(t_printer *ps, char **prefix);
-char *prep_nbr_unsigned(t_printer *ps, char **prefix);
-char *prep_str(t_printer *ps, char **prefix);
-char *prep_hex(t_printer *ps, char **prefix);
-char *prep_hex_upper(t_printer *ps, char **prefix);
-char *prep_char(t_printer *ps, char **prefix);
-char *prep_percent(t_printer *ps, char **prefix);
-int ft_printf(const char *a, ...);
+char	*prep_nbr(t_printer *ps, char **prefix);
+char	*prep_pointer(t_printer *ps, char **prefix);
+char	*prep_nbr_unsigned(t_printer *ps, char **prefix);
+char	*prep_str(t_printer *ps, char **prefix);
+char	*prep_hex(t_printer *ps, char **prefix);
+char	*prep_hex_upper(t_printer *ps, char **prefix);
+char	*prep_char(t_printer *ps, char **prefix);
+char	*prep_percent(t_printer *ps, char **prefix);
+int		ft_printf(const char *a, ...);
 
-int process_var(t_printer *ps, const char *str);
-void safe_write(const char *str, int len, t_printer *ps);
+int		process_var(t_printer *ps, const char *str);
+void	safe_write(const char *str, int len, t_printer *ps);
+void	print_layout(t_printer *ps, char *content, char *prefix);
+void	print_invalid_specifier(const char *str, int i, t_printer *ps);
 
 #endif
