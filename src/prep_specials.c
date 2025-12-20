@@ -6,11 +6,11 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 18:05:42 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 19:24:03 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf.h"
+#include "../includes/ft_printf.h"
 
 #if defined(__APPLE__)
 
@@ -19,14 +19,8 @@ char	*prep_pointer(t_printer *ps, char **prefix)
 	unsigned long	ptr;
 
 	ptr = (unsigned long)va_arg(ps->args, void *);
-	ps->flags.is_numeric = true;
 	if (!ptr)
 	{
-		if (ps->flags.dot && ps->flags.precision == 0)
-		{
-			*prefix = "0x";
-			return (ft_strdup(""));
-		}
 		return (ft_strdup("0x0"));
 	}
 	*prefix = "0x";
@@ -39,7 +33,6 @@ char	*prep_pointer(t_printer *ps, char **prefix)
 	unsigned long	ptr;
 
 	ptr = (unsigned long)va_arg(ps->args, void *);
-	ps->flags.is_numeric = true;
 	if (!ptr)
 		return (ft_strdup("(nil)"));
 	*prefix = "0x";

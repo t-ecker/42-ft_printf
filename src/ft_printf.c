@@ -6,11 +6,11 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/18 12:11:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 18:10:13 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 19:22:51 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf.h"
+#include "../includes/ft_printf.h"
 
 void	safe_write(const char *str, int len, t_printer *ps)
 {
@@ -49,7 +49,7 @@ int	ft_printf(const char *a, ...)
 		if (a[i] == '%' && a[i + 1])
 		{
 			i++;
-			i += process_var(&ps, a + i);
+			i += process_var(&ps, a[i]);
 		}
 		else if (a[i] == '%')
 		{

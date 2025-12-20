@@ -6,11 +6,11 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 18:10:28 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 19:23:53 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf.h"
+#include "../includes/ft_printf.h"
 
 int	get_function_index(char specifier)
 {
@@ -44,50 +44,12 @@ void	process_specifier(t_printer *ps, char specifier)
 	}
 }
 
-int	set_flags(t_printer *ps, const char *str, int i)
+int	process_var(t_printer *ps, const char c)
 {
-	if (str[i] == '-')
-		ps->flags.minus = true;
-	else if (str[i] == '0' && !ps->flags.width && !ps->flags.dot)
-		ps->flags.zero = true;
-	else if (str[i] == '.')
+	if (c && ft_strchr(SPECIFIERS, c))
 	{
-		ps->flags.dot = true;
-		ps->flags.precision = 0;
+		process_specifier(ps, c);
+		return (1);
 	}
-	else if (str[i] == '#')
-		ps->flags.hash = true;
-	else if (str[i] == ' ')
-		ps->flags.space = true;
-	else if (str[i] == '+')
-		ps->flags.plus = true;
-	else if (ft_isdigit(str[i]))
-	{
-		if (ps->flags.dot)
-			ps->flags.precision = ps->flags.precision * 10 + (str[i] - '0');
-		else
-			ps->flags.width = ps->flags.width * 10 + (str[i] - '0');
-	}
-	else
-		return (print_invalid_specifier(str, i, ps), 1);
-	return (0);
-}
-
-int	process_var(t_printer *ps, const char *str)
-{
-	int	i;
-
-	i = -1;
-	ft_memset(&ps->flags, 0, sizeof(t_flags));
-	ps->flags.precision = -1;
-	while (str[++i] && !ft_strchr(SPECIFIERS, str[i]))
-	{
-		if (set_flags(ps, str, i))
-			return (i);
-	}
-	if (str[i] && ft_strchr(SPECIFIERS, str[i]))
-		process_specifier(ps, str[i]);
-	else
-		i--;
-	return (i);
+	return (-1);
 }
