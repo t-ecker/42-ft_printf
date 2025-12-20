@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 19:24:00 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 20:03:25 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,8 @@ char	*prep_hex(t_printer *ps, char **prefix)
 {
 	unsigned int	num;
 
+	(void)prefix;
 	num = va_arg(ps->args, unsigned int);
-	if (num != 0)
-		*prefix = "0x";
 	return (ft_itoa_base(num, HEX_LOWER));
 }
 
@@ -53,8 +52,7 @@ char	*prep_hex_upper(t_printer *ps, char **prefix)
 {
 	unsigned int	num;
 
+	(void)prefix;
 	num = va_arg(ps->args, unsigned int);
-	if (num != 0)
-		*prefix = "0X";
 	return (ft_itoa_base(num, HEX_UPPER));
 }
