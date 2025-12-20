@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/18 12:11:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 19:24:17 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 21:14:18 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,22 +34,19 @@ void	init_print_struct(t_printer	*ps)
 	ps->len = 0;
 }
 
-int	ft_printf(const char *a, ...)
+void	loop(t_printer *ps, const char *a)
 {
-	t_printer	ps;
-	int			i;
+	int	i;
 
 	i = 0;
-	init_print_struct(&ps);
-	va_start(ps.args, a);
-	if (!a)
-		return (-1);
 	while (a[i])
 	{
+		if (ps->error)
+			return ;
 		if (a[i] == '%' && a[i + 1])
 		{
 			i++;
-			i += process_var(&ps, a + i);
+			i += process_var(ps, a + i);
 		}
 		else if (a[i] == '%')
 		{
@@ -57,8 +54,19 @@ int	ft_printf(const char *a, ...)
 			continue ;
 		}
 		else
-			safe_write(&a[i], 1, &ps);
+			safe_write(&a[i], 1, ps);
 		++i;
 	}
+}
+
+int	ft_printf(const char *a, ...)
+{
+	t_printer	ps;
+
+	init_print_struct(&ps);
+	va_start(ps.args, a);
+	if (!a)
+		return (-1);
+	loop(&ps, a);
 	return (va_end(ps.args), ps.len);
 }
