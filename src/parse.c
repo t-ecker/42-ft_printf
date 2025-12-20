@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 19:23:53 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/20 20:01:50 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	process_var(t_printer *ps, const char c)
 	if (c && ft_strchr(SPECIFIERS, c))
 	{
 		process_specifier(ps, c);
-		return (1);
+		return (0);
 	}
 	return (-1);
 }
