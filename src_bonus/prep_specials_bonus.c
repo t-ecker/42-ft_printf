@@ -6,11 +6,27 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 13:08:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 19:24:37 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/21 09:30:18 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/ft_printf_bonus.h"
+
+#if defined(__APPLE__)
+
+void	handle_percent_at_end(t_printer *ps)
+{
+	(void)ps;
+	return ;
+}
+#elif defined(__linux)
+
+void	handle_percent_at_end(t_printer *ps)
+{
+	ps->error = true;
+	ps->len = -1;
+}
+#endif
 
 #if defined(__APPLE__)
 

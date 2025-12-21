@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/18 12:11:00 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 21:14:18 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/21 09:31:16 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ void	loop(t_printer *ps, const char *a)
 		}
 		else if (a[i] == '%')
 		{
+			handle_percent_at_end(ps);
 			i++;
 			continue ;
 		}

@@ -6,7 +6,7 @@
 /*   By: tomecker <tomecker@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/19 16:27:21 by tecker            #+#    #+#             */
-/*   Updated: 2025/12/20 20:13:53 by tomecker         ###   ########.fr       */
+/*   Updated: 2025/12/21 09:24:51 by tomecker         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,5 +45,6 @@ int		ft_printf(const char *a, ...);
 int		process_var(t_printer *ps, const char c);
 void	safe_write(const char *str, int len, t_printer *ps);
 void	print_layout(t_printer *ps, char *content, char *prefix);
+void	handle_percent_at_end(t_printer *ps);
 
 #endif
