@@ -1,34 +1,66 @@
-This project has been created as part of the 42 curriculum by <tecker>.
+# ft_printf - 42 School
 
-# Description
-This project is a custom implementation of the standard C `printf`. The goal is to learn how formatted output works in C and practice using variadic functions, pointers, and string manipulation. The program handles characters, strings, pointers, and numeric types including integers, unsigned integers and hexadecimal conversion. Supported flags include `0`, `.`, `#`, `+`, `-`, and space.
+### 🏆 Score: **125/100**
 
-# Instructions
-1. Clone the repository.
-2. Compile the project using the provided Makefile:  
-   ```bash
-	make
-	````
+## 📚 About the Project
 
-3. To compile the bonus part:
+**ft_printf** is a custom implementation of the standard C `printf` function, compiled into the static library `libftprintf.a`. The goal of the project is to learn how formatted output works in C and to practice using variadic functions, pointers and string manipulation
 
-   ```bash
-   make bonus
-   ```
-4. Compile a C file with the library:
+### 🔧 Features
 
-   ```bash
-   cc -Wall -Werror -Wextra test.c libftprintf.a
-   ```
+1. **Conversions**: Supports `%c`, `%s`, `%p`, `%d`, `%i`, `%u`, `%x`, `%X` and `%%`
+2. **Bonus Flags**: Supports the flags `-`, `0`, `.`, `#`, `+` and space, together with field width and precision
+3. **Error Handling**: Write and malloc errors are tracked, and the function returns `-1` on failure, just like the original `printf`
+4. **Reduced System Calls (Bonus)**: Padding and width are buffered before printing instead of writing character by character
 
-# Resources
+### 🧠 My Approach
 
-* [variable argument lists tutorial (YouTube)](https://www.youtube.com/watch?v=oDC208zvsdg&t=560s)
-* [printf manual 1](https://cplusplus.com/reference/cstdio/printf/)
-* [printf manual 2](https://man7.org/linux/man-pages/man3/printf.3.html)
+1. **Variadic Functions**: Arguments are read with `va_list`, `va_start`, `va_arg` and `va_end`
+2. **Parsing into a Struct**: Each format specifier is parsed into a single structure that stores its flags, width and precision
+3. **Function Pointers**: The conversion character selects the matching prep function through a function pointer
+4. **Building the Output**: The output string is built dynamically and then printed together with its padding
 
-AI was used to help making the Makefile to compile both mandatory and bonus part into a single lib without relinking
+### 📚 What I Learned
 
-# Algorithm and Data Structure
+- **Variadic Functions in C**: Handling a variable number of arguments of different types
+- **Rebuilding Original Behaviour**: Studying the exact behaviour of `printf`, including its edge cases, and reconstructing it from scratch
 
-The project uses a variadic function to read arguments and a function pointer to select the appropriate prep function. A single structure stores flags and other information. Strings are built dynamically. Padding and width are buffered before printing to reduce system calls.
+## 🚀 Usage
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/t-ecker/42-ft_printf.git
+cd 42-ft_printf
+```
+
+### 2️⃣ Compile the Library
+
+```bash
+make        # mandatory part
+make bonus  # with bonus flags
+```
+
+### 3️⃣ Use it in Your Code
+
+Include the header in your C file:
+
+```c
+#include "ft_printf.h"
+
+int main(void)
+{
+	ft_printf("Hello %s, you are %d years old!\n", "Tom", 20);
+	return (0);
+}
+```
+
+Then compile it together with the library:
+
+```bash
+cc -Wall -Werror -Wextra -I includes main.c libftprintf.a
+```
+
+## 🏁 Conclusion
+
+**ft_printf** is an introduction to variadic functions in C. It shows how much logic hides behind a function that is used every day, and the library can be reused in later projects
